@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String   @id @default(uuid())
+  name        String?
+  email       String   @unique
+  phone       String?
+  password    String?
+  role        String   @default("rider")
+  avatarUrl   String?
+  createdAt   DateTime @default(now())
+  trips       Trip[]   @relation("driver_trips")
+  bookings    Booking[]
+}
+
+model Vehicle {
+  id       String @id @default(uuid())
+  ownerId  String
+  make     String?
+  model    String?
+  seats    Int
+  regNo    String?
+  owner    User   @relation(fields: [ownerId], references: [id])
+}
+
+model Trip {
+  id              String   @id @default(uuid())
+  driverId        String
+  vehicleId       String?
+  originLat       Float
+  originLng       Float
+  originName      String
+  destinationLat  Float
+  destinationLng  Float
+  destinationName String
+  startTime       DateTime
+  availableSeats  Int
+  pricePerSeat    Float
+  status          String   @default("published")
+  createdAt       DateTime @default(now())
+  driver          User     @relation("driver_trips", fields: [driverId], references: [id])
+  bookings        Booking[]
+}
+
+model Booking {
+  id         String   @id @default(uuid())
+  tripId     String
+  riderId    String
+  seats      Int
+  totalPrice Float
+  status     String   @default("requested")
+  createdAt  DateTime @default(now())
+  trip       Trip     @relation(fields: [tripId], references: [id])
+  rider      User     @relation(fields: [riderId], references: [id])
+}
+
+model Payment {
+  id            String   @id @default(uuid())
+  bookingId     String
+  amount        Float
+  currency      String   @default("INR")
+  gatewayId     String?
+  status        String   @default("pending")
+  createdAt     DateTime @default(now())
+  booking       Booking  @relation(fields: [bookingId], references: [id])
+}
