@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "VayoRide",
+    "slug": "vayoride",
+    "platforms": ["ios", "android", "web"],
+    "sdkVersion": "49.0.0"
+  }
+}
