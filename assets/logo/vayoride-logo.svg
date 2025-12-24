@@ -1,0 +1,28 @@
+<svg width="800" height="520" viewBox="0 0 800 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="roadFill" x1="520" y1="80" x2="660" y2="380" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7FCB3F"/>
+      <stop offset="1" stop-color="#5DAA2A"/>
+    </linearGradient>
+    <linearGradient id="blueDepth" x1="140" y1="70" x2="240" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2EA3E6"/>
+      <stop offset="1" stop-color="#1E88E5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" rx="24" fill="#0D1B2A"/>
+  <g transform="translate(60 40)">
+    <path d="M70 40H250L190 380H90L10 140Z" fill="url(#blueDepth)"/>
+    <path d="M420 40L570 40L710 380H610L530 200L470 380H370L450 120Z" fill="url(#roadFill)"/>
+    <path d="M523 46C493 152 468 220 430 316" stroke="white" stroke-width="16" stroke-linecap="round"/>
+    <path d="M523 46C493 152 468 220 430 316" stroke="#F9C74F" stroke-width="4" stroke-linecap="round" stroke-dasharray="22 22"/>
+    <rect x="230" y="300" width="120" height="60" rx="30" fill="#0D1B2A"/>
+    <path d="M250 260C250 238.91 267.91 221 289 221H336C357.09 221 375 238.91 375 260V320H250V260Z" fill="#1E88E5"/>
+    <circle cx="272" cy="320" r="34" fill="#0D1B2A"/>
+    <circle cx="272" cy="320" r="20" fill="#E0E6ED"/>
+    <circle cx="352" cy="320" r="34" fill="#0D1B2A"/>
+    <circle cx="352" cy="320" r="20" fill="#E0E6ED"/>
+    <rect x="288" y="240" width="56" height="26" rx="10" fill="#E0E6ED"/>
+  </g>
+  <text x="92" y="456" font-family="'Inter', 'Segoe UI', sans-serif" font-size="86" font-weight="700" fill="#2EA3E6">Vayo</text>
+  <text x="320" y="456" font-family="'Inter', 'Segoe UI', sans-serif" font-size="86" font-weight="700" fill="#7FCB3F">Ride</text>
+</svg>
